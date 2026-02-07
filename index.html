@@ -1,0 +1,637 @@
+import React, { useState } from 'react';
+import { Phone, MapPin, Clock, Mail, Menu, X, ChefHat, UtensilsCrossed, Star } from 'lucide-react';
+
+const BarObreroWebsite = () => {
+const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+const [activeSection, setActiveSection] = useState('inicio');
+
+const scrollToSection = (section) => {
+setActiveSection(section);
+setMobileMenuOpen(false);
+document.getElementById(section)?.scrollIntoView({ behavior: 'smooth' });
+};
+
+return (
+<div className="min-h-screen bg-stone-50 text-stone-800">
+    {/* Navigation */}
+    <nav className="fixed top-0 w-full bg-stone-900 text-stone-50 shadow-lg z-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="flex justify-between items-center h-20">
+                <div className="flex items-center space-x-3">
+                    <div className="relative">
+                        <div className="w-12 h-12 bg-amber-600 rounded-full flex items-center justify-center">
+                            <ChefHat className="w-7 h-7 text-stone-50" />
+                        </div>
+                        <div className="absolute -top-1 -right-1 w-4 h-4 bg-amber-500 rounded-full"></div>
+                    </div>
+                    <div>
+                        <h1 className="text-2xl font-bold tracking-tight">Bar Obrero</h1>
+                        <p className="text-xs text-amber-500">Café & Grill</p>
+                    </div>
+                </div>
+
+                {/* Desktop Menu */}
+                <div className="hidden md:flex space-x-8">
+                    {['inicio', 'nosotros', 'carta', 'galeria', 'contacto'].map((item) => (
+                    <button key={item} onClick={()=> scrollToSection(item)}
+                        className={`text-sm font-medium uppercase tracking-wide transition-colors ${
+                        activeSection === item ? 'text-amber-500' : 'text-stone-300 hover:text-amber-400'
+                        }`}
+                        >
+                        {item === 'nosotros' ? 'Nosotros' : item === 'carta' ? 'Carta' : item === 'galeria' ? 'Galería'
+                        : item.charAt(0).toUpperCase() + item.slice(1)}
+                    </button>
+                    ))}
+                </div>
+
+                {/* Mobile Menu Button */}
+                <button className="md:hidden text-stone-50" onClick={()=> setMobileMenuOpen(!mobileMenuOpen)}
+                    >
+                    {mobileMenuOpen ?
+                    <X className="w-6 h-6" /> :
+                    <Menu className="w-6 h-6" />}
+                </button>
+            </div>
+        </div>
+
+        {/* Mobile Menu */}
+        {mobileMenuOpen && (
+        <div className="md:hidden bg-stone-800 border-t border-stone-700">
+            <div className="px-4 py-6 space-y-4">
+                {['inicio', 'nosotros', 'carta', 'galeria', 'contacto'].map((item) => (
+                <button key={item} onClick={()=> scrollToSection(item)}
+                    className="block w-full text-left text-stone-300 hover:text-amber-400 font-medium uppercase
+                    tracking-wide transition-colors"
+                    >
+                    {item === 'nosotros' ? 'Nosotros' : item === 'carta' ? 'Carta' : item === 'galeria' ? 'Galería' :
+                    item.charAt(0).toUpperCase() + item.slice(1)}
+                </button>
+                ))}
+            </div>
+        </div>
+        )}
+    </nav>
+
+    {/* Hero Section */}
+    <section id="inicio" className="pt-20 bg-gradient-to-br from-stone-900 via-stone-800 to-amber-900 text-stone-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 md:py-32">
+            <div className="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <div className="inline-block mb-6">
+                        <div className="relative">
+                            <div className="absolute inset-0 bg-amber-500 blur-xl opacity-30"></div>
+                            <h2 className="relative text-5xl md:text-7xl font-bold mb-4">Bar Obrero</h2>
+                        </div>
+                    </div>
+                    <p className="text-xl md:text-2xl text-amber-400 mb-6 font-light">Tradición y Sabor en Cada Plato
+                    </p>
+                    <p className="text-lg text-stone-300 mb-8 leading-relaxed">
+                        Disfruta de auténticas carnes a la parrilla, pescados frescos y platos tradicionales en el
+                        corazón de Pliego, Murcia.
+                    </p>
+                    <div className="flex flex-wrap gap-4">
+                        <button onClick={()=> scrollToSection('carta')}
+                            className="bg-amber-600 hover:bg-amber-500 text-stone-50 px-8 py-4 rounded-lg font-semibold
+                            transition-all shadow-lg hover:shadow-xl transform hover:-translate-y-0.5"
+                            >
+                            Ver Carta
+                        </button>
+                        <button onClick={()=> scrollToSection('contacto')}
+                            className="bg-stone-700 hover:bg-stone-600 text-stone-50 px-8 py-4 rounded-lg font-semibold
+                            transition-all"
+                            >
+                            Contáctanos
+                        </button>
+                    </div>
+                </div>
+                <div className="relative">
+                    <div
+                        className="absolute inset-0 bg-gradient-to-tr from-amber-500 to-amber-600 rounded-3xl transform rotate-3 opacity-20">
+                    </div>
+                    <div className="relative bg-stone-800 p-8 rounded-3xl shadow-2xl">
+                        <div className="grid grid-cols-2 gap-6">
+                            <div className="bg-stone-700 p-6 rounded-xl text-center">
+                                <UtensilsCrossed className="w-12 h-12 text-amber-500 mx-auto mb-3" />
+                                <p className="text-2xl font-bold text-amber-400">25+</p>
+                                <p className="text-sm text-stone-400">Años de Experiencia</p>
+                            </div>
+                            <div className="bg-stone-700 p-6 rounded-xl text-center">
+                                <Star className="w-12 h-12 text-amber-500 mx-auto mb-3" />
+                                <p className="text-2xl font-bold text-amber-400">4.4/5</p>
+                                <p className="text-sm text-stone-400">747 Reseñas</p>
+                            </div>
+                            <div className="col-span-2 bg-stone-700 p-6 rounded-xl text-center">
+                                <Clock className="w-12 h-12 text-amber-500 mx-auto mb-3" />
+                                <p className="text-lg font-bold text-amber-400">Abierto Todos los Días</p>
+                                <p className="text-sm text-stone-400">06:00 - 00:00</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {/* About Section */}
+    <section id="nosotros" className="py-20 bg-stone-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="text-center mb-16">
+                <h2 className="text-4xl md:text-5xl font-bold text-stone-900 mb-4">Nuestra Historia</h2>
+                <div className="w-24 h-1 bg-amber-600 mx-auto"></div>
+            </div>
+            <div className="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h3 className="text-3xl font-bold text-stone-900 mb-6">Un Lugar de Encuentro en Pliego</h3>
+                    <p className="text-lg text-stone-700 mb-6 leading-relaxed">
+                        Bar Obrero es un referente gastronómico en Pliego, Murcia. Durante más de dos décadas, hemos
+                        servido a nuestra comunidad con pasión, dedicación y los mejores ingredientes.
+                    </p>
+                    <p className="text-lg text-stone-700 mb-6 leading-relaxed">
+                        Nuestra especialidad son las carnes a la parrilla cocinadas a la perfección, pescados frescos
+                        del Mediterráneo y platos tradicionales que celebran la rica herencia culinaria murciana.
+                    </p>
+                    <p className="text-lg text-stone-700 leading-relaxed">
+                        Desde el desayuno hasta la cena, ofrecemos un ambiente acogedor donde familias, amigos y
+                        viajeros se reúnen para disfrutar de buena comida y mejor compañía.
+                    </p>
+                </div>
+                <div className="grid grid-cols-2 gap-4">
+                    <div className="bg-amber-600 p-8 rounded-2xl text-center text-stone-50 shadow-lg">
+                        <ChefHat className="w-16 h-16 mx-auto mb-4" />
+                        <h4 className="text-xl font-bold mb-2">Carnes a la Parrilla</h4>
+                        <p className="text-sm opacity-90">Cocinadas con maestría</p>
+                    </div>
+                    <div className="bg-stone-800 p-8 rounded-2xl text-center text-stone-50 shadow-lg">
+                        <UtensilsCrossed className="w-16 h-16 mx-auto mb-4" />
+                        <h4 className="text-xl font-bold mb-2">Pescados Frescos</h4>
+                        <p className="text-sm opacity-90">Del Mediterráneo</p>
+                    </div>
+                    <div
+                        className="col-span-2 bg-gradient-to-r from-amber-700 to-amber-600 p-8 rounded-2xl text-center text-stone-50 shadow-lg">
+                        <Star className="w-16 h-16 mx-auto mb-4" />
+                        <h4 className="text-2xl font-bold mb-2">Tradición y Calidad</h4>
+                        <p className="opacity-90">En cada plato que servimos</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {/* Menu Section */}
+    <section id="carta" className="py-20 bg-gradient-to-b from-stone-900 to-stone-800 text-stone-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="text-center mb-16">
+                <h2 className="text-4xl md:text-5xl font-bold mb-4">Nuestra Carta</h2>
+                <div className="w-24 h-1 bg-amber-600 mx-auto mb-6"></div>
+                <p className="text-xl text-stone-300">Sabores auténticos de la cocina murciana</p>
+            </div>
+
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                {/* Carnes a la Parrilla */}
+                <div className="bg-stone-800 rounded-2xl p-8 shadow-xl border border-stone-700">
+                    <h3 className="text-2xl font-bold text-amber-500 mb-6 border-b border-stone-700 pb-3">Carnes a la
+                        Parrilla</h3>
+                    <ul className="space-y-4">
+                        <li className="flex justify-between items-center">
+                            <span className="text-stone-300">Cordero</span>
+                            <span className="text-amber-400 font-semibold">12,00€</span>
+                        </li>
+                        <li className="flex justify-between items-center">
+                            <span className="text-stone-300">Pollo</span>
+                            <span className="text-amber-400 font-semibold">6,50€</span>
+                        </li>
+                        <li className="flex justify-between items-center">
+                            <span className="text-stone-300">Solomillo de cerdo</span>
+                            <span className="text-amber-400 font-semibold">12,00€</span>
+                        </li>
+                        <li className="flex justify-between items-center">
+                            <span className="text-stone-300">Secreto ibérico de cerdo</span>
+                            <span className="text-amber-400 font-semibold">14,00€</span>
+                        </li>
+                        <li className="flex justify-between items-center">
+                            <span className="text-stone-300">Secreto de angus</span>
+                            <span className="text-amber-400 font-semibold">18,00€</span>
+                        </li>
+                        <li className="flex justify-between items-center">
+                            <span className="text-stone-300">Entrecot de ternera</span>
+                            <span className="text-amber-400 font-semibold">20,00€</span>
+                        </li>
+                        <li className="flex justify-between items-center">
+                            <span className="text-stone-300">Presa ibérica</span>
+                            <span className="text-amber-400 font-semibold">16,00€</span>
+                        </li>
+                        <li className="flex justify-between items-center">
+                            <span className="text-stone-300">Chuletón de vaca vieja</span>
+                            <span className="text-amber-400 font-semibold">40,00€</span>
+                        </li>
+                    </ul>
+                </div>
+
+                {/* Pescados */}
+                <div className="bg-stone-800 rounded-2xl p-8 shadow-xl border border-stone-700">
+                    <h3 className="text-2xl font-bold text-amber-500 mb-6 border-b border-stone-700 pb-3">Pescados</h3>
+                    <ul className="space-y-4">
+                        <li className="flex justify-between items-center">
+                            <span className="text-stone-300">Lubina</span>
+                            <span className="text-amber-400 font-semibold">12,00€</span>
+                        </li>
+                        <li className="flex justify-between items-center">
+                            <span className="text-stone-300">Atún de ijada</span>
+                            <span className="text-amber-400 font-semibold">S/M</span>
+                        </li>
+                        <li className="flex justify-between items-center">
+                            <span className="text-stone-300">Emperador</span>
+                            <span className="text-amber-400 font-semibold">10,00€</span>
+                        </li>
+                        <li className="flex justify-between items-center">
+                            <span className="text-stone-300">Salmón</span>
+                            <span className="text-amber-400 font-semibold">9,50€</span>
+                        </li>
+                        <li className="flex justify-between items-center">
+                            <span className="text-stone-300">Merluza</span>
+                            <span className="text-amber-400 font-semibold">8,50€</span>
+                        </li>
+                    </ul>
+                </div>
+
+                {/* Arroces */}
+                <div className="bg-stone-800 rounded-2xl p-8 shadow-xl border border-stone-700">
+                    <h3 className="text-2xl font-bold text-amber-500 mb-6 border-b border-stone-700 pb-3">Arroces</h3>
+                    <ul className="space-y-4">
+                        <li className="flex justify-between items-center">
+                            <span className="text-stone-300">Arroz de conejo/pollo</span>
+                            <span className="text-amber-400 font-semibold">8,00€</span>
+                        </li>
+                        <li className="flex justify-between items-center">
+                            <span className="text-stone-300">Arroz de verduras</span>
+                            <span className="text-amber-400 font-semibold">7,50€</span>
+                        </li>
+                        <li className="flex justify-between items-center">
+                            <span className="text-stone-300">Arroz costilleja ibérica</span>
+                            <span className="text-amber-400 font-semibold">7,50€</span>
+                        </li>
+                        <li className="flex justify-between items-center">
+                            <span className="text-stone-300">Arroz de marisco</span>
+                            <span className="text-amber-400 font-semibold">12,00€</span>
+                        </li>
+                        <li className="flex justify-between items-center">
+                            <span className="text-stone-300">Arroz de bogavante</span>
+                            <span className="text-amber-400 font-semibold">14,00€</span>
+                        </li>
+                    </ul>
+                </div>
+
+                {/* Ensaladas */}
+                <div className="bg-stone-800 rounded-2xl p-8 shadow-xl border border-stone-700">
+                    <h3 className="text-2xl font-bold text-amber-500 mb-6 border-b border-stone-700 pb-3">Ensaladas</h3>
+                    <ul className="space-y-4">
+                        <li className="flex justify-between items-center">
+                            <span className="text-stone-300">Ensalada kuki</span>
+                            <span className="text-amber-400 font-semibold">8,50€</span>
+                        </li>
+                        <li className="flex justify-between items-center">
+                            <span className="text-stone-300">Ensalada de la casa</span>
+                            <span className="text-amber-400 font-semibold">8,50€</span>
+                        </li>
+                        <li className="flex justify-between items-center">
+                            <span className="text-stone-300">Tomate y ventresca</span>
+                            <span className="text-amber-400 font-semibold">8,50€</span>
+                        </li>
+                        <li className="flex justify-between items-center">
+                            <span className="text-stone-300">Tomate y olivas</span>
+                            <span className="text-amber-400 font-semibold">6,00€</span>
+                        </li>
+                        <li className="flex justify-between items-center">
+                            <span className="text-stone-300">Tomate y tallos</span>
+                            <span className="text-amber-400 font-semibold">6,00€</span>
+                        </li>
+                    </ul>
+                </div>
+
+                {/* Platos de la Casa */}
+                <div className="bg-stone-800 rounded-2xl p-8 shadow-xl border border-stone-700">
+                    <h3 className="text-2xl font-bold text-amber-500 mb-6 border-b border-stone-700 pb-3">Platos de la
+                        Casa</h3>
+                    <p className="text-stone-400 text-sm italic mb-4">(Preguntar al camarero)</p>
+                    <ul className="space-y-4">
+                        <li className="flex justify-between items-center">
+                            <span className="text-stone-300">Rabo de toro</span>
+                            <span className="text-amber-400 font-semibold">12,00€</span>
+                        </li>
+                        <li className="flex justify-between items-center">
+                            <span className="text-stone-300">Carrillera en salsa</span>
+                            <span className="text-amber-400 font-semibold">9,00€</span>
+                        </li>
+                        <li className="flex justify-between items-center">
+                            <span className="text-stone-300">Cochinillo (por encargo)</span>
+                            <span className="text-amber-400 font-semibold">16,00€</span>
+                        </li>
+                        <li className="flex justify-between items-center">
+                            <span className="text-stone-300">Bacalao de la casa</span>
+                            <span className="text-amber-400 font-semibold">12,00€</span>
+                        </li>
+                    </ul>
+                </div>
+
+                {/* Postres */}
+                <div className="bg-stone-800 rounded-2xl p-8 shadow-xl border border-stone-700">
+                    <h3 className="text-2xl font-bold text-amber-500 mb-6 border-b border-stone-700 pb-3">Postres</h3>
+                    <ul className="space-y-4">
+                        <li className="flex justify-between items-center">
+                            <span className="text-stone-300">Tarta de la casa</span>
+                            <span className="text-amber-400 font-semibold">4,50€</span>
+                        </li>
+                        <li className="flex justify-between items-center">
+                            <span className="text-stone-300">Tarta de calabaza</span>
+                            <span className="text-amber-400 font-semibold">5,50€</span>
+
+                        </li>
+                        <li className="flex justify-between items-center">
+                            <span className="text-stone-300">Tarta asiática</span>
+                            <span className="text-amber-400 font-semibold">5,50€</span>
+                        </li>
+                        <li className="flex justify-between items-center">
+                            <span className="text-stone-300">Tarta de turrón a la yema</span>
+                            <span className="text-amber-400 font-semibold">5,50€</span>
+                        </li>
+                        <li className="flex justify-between items-center">
+                            <span className="text-stone-300">Tarta mousse de chocolate</span>
+                            <span className="text-amber-400 font-semibold">5,50€</span>
+                        </li>
+                        <li className="flex justify-between items-center">
+                            <span className="text-stone-300">Tarta Kinder img src="../calamares-fritos.jpg.jpg" alt="calamare"</span>
+                            <span className="text-amber-400 font-semibold">5,50€</span>
+                        </li
+
+                    </ul>
+                </div>
+            </div>
+
+            <div className="mt-12 text-center">
+                <p className="text-stone-400 italic">Los precios pueden variar según temporada y disponibilidad</p>
+            </div>
+        </div>
+    </section>
+
+    {/* Gallery Section */}
+    <section id="galeria" className="py-20 bg-stone-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="text-center mb-16">
+                <h2 className="text-4xl md:text-5xl font-bold text-stone-900 mb-4">Galería</h2>
+                <div className="w-24 h-1 bg-amber-600 mx-auto mb-6"></div>
+                <p className="text-xl text-stone-700">Descubre nuestros platos</p>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {[
+                {
+                img: 'https://images.unsplash.com/photo-1541692641319-981cc79ee10a?w=800&h=600&fit=crop',
+                title: 'Tapas Variadas',
+                desc: 'Selección de tapas caseras'
+                },
+                {
+                img: 'https://images.unsplash.com/photo-1534080564583-6be75777b70a?w=800&h=600&fit=crop',
+                title: 'Paella Tradicional',
+                desc: 'Arroz con sabor auténtico'
+                },
+                {
+                img: 'https://images.unsplash.com/photo-1559847844-5315695dadae?w=800&h=600&fit=crop',
+                title: 'Patatas Fritas',
+                desc: 'Crujientes y caseras'
+                },
+                {
+                img: 'https://images.unsplash.com/photo-1609501676725-7186f017a4b7?w=800&h=600&fit=crop',
+                title: 'Pulpo a la Gallega',
+                desc: 'Tierno y sabroso'
+                },
+                {
+                img: 'https://images.unsplash.com/photo-1515443961218-a51367888e4b?w=800&h=600&fit=crop',
+                title: 'Croquetas Caseras',
+                desc: 'Receta tradicional'
+                },
+                {
+                img: 'https://images.unsplash.com/photo-1601050690117-94f5f6fa8bd7?w=800&h=600&fit=crop',
+                title: 'Tortilla de Patatas',
+                desc: 'Jugosa y perfecta'
+                },
+                {
+                img: 'https://images.unsplash.com/photo-1567337710282-00832b415979?w=800&h=600&fit=crop',
+                title: 'Jamón Ibérico',
+                desc: 'Cortado a mano'
+                },
+                {
+                img: 'https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=800&h=600&fit=crop',
+                title: 'Calamares Fritos',
+                desc: 'Crujientes y tiernos'
+                },
+                {
+                img: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=800&h=600&fit=crop',
+                title: 'Ensaladas Frescas',
+                desc: 'Ingredientes de temporada'
+                }
+                ].map((item, index) => (
+                <div key={index}
+                    className="group relative overflow-hidden rounded-2xl shadow-lg bg-white h-80 transform transition-transform hover:scale-105">
+                    <img src={item.img} alt={item.title} className="w-full h-full object-cover" loading="lazy" />
+                    <div
+                        className="absolute inset-0 bg-gradient-to-t from-stone-900 via-stone-900/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                    </div>
+                    <div
+                        className="absolute inset-0 flex flex-col justify-end p-6 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        <h3 className="text-2xl font-bold text-stone-50 mb-2">{item.title}</h3>
+                        <p className="text-stone-200">{item.desc}</p>
+                    </div>
+                    <div
+                        className="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        <div className="w-12 h-12 bg-amber-600 rounded-full flex items-center justify-center">
+                            <UtensilsCrossed className="w-6 h-6 text-stone-50" />
+                        </div>
+                    </div>
+                </div>
+                ))}
+            </div>
+        </div>
+    </section>
+
+    {/* Reviews Section */}
+    <section className="py-20 bg-stone-800 text-stone-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="text-center mb-16">
+                <h2 className="text-4xl md:text-5xl font-bold mb-4">Lo Que Dicen Nuestros Clientes</h2>
+                <div className="w-24 h-1 bg-amber-600 mx-auto mb-6"></div>
+                <div className="flex items-center justify-center space-x-2 mb-4">
+                    {[1, 2, 3, 4].map((star) => (
+                    <Star key={star} className="w-8 h-8 fill-amber-500 text-amber-500" />
+                    ))}
+                    <Star className="w-8 h-8 fill-amber-500 text-amber-500 opacity-50" />
+                </div>
+                <p className="text-2xl text-amber-400 font-semibold">4.4 / 5</p>
+                <p className="text-stone-400">Basado en 747 reseñas</p>
+            </div>
+            <div className="grid md:grid-cols-3 gap-8">
+                {[
+                {
+                name: 'María G.',
+                rating: 5,
+                comment: 'Las carnes a la parrilla son espectaculares. El ambiente es muy acogedor y el servicio
+                excelente.'
+                },
+                {
+                name: 'Carlos R.',
+                rating: 4,
+                comment: 'Calidad-precio inmejorable. Los arroces son auténticos y el personal muy atento.'
+                },
+                {
+                name: 'Ana M.',
+                rating: 5,
+                comment: 'Un lugar perfecto para reuniones familiares. La comida es deliciosa y las raciones generosas.'
+                }
+                ].map((review, index) => (
+                <div key={index} className="bg-stone-700 rounded-2xl p-8 shadow-xl">
+                    <div className="flex space-x-1 mb-4">
+                        {[...Array(5)].map((_, i) => (
+                        <Star key={i} className={`w-5 h-5 ${ i < review.rating ? 'fill-amber-500 text-amber-500'
+                            : 'text-stone-600' }`} />
+                        ))}
+                    </div>
+                    <p className="text-stone-300 mb-4 italic">"{review.comment}"</p>
+                    <p className="text-amber-400 font-semibold">— {review.name}</p>
+                </div>
+                ))}
+            </div>
+            <div className="text-center mt-12">
+                <p className="text-stone-400">
+                    Nos comprometemos a mejorar continuamente para brindar el mejor servicio a nuestros clientes.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    {/* Contact Section */}
+    <section id="contacto" className="py-20 bg-gradient-to-b from-stone-50 to-stone-100">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="text-center mb-16">
+                <h2 className="text-4xl md:text-5xl font-bold text-stone-900 mb-4">Visítanos</h2>
+                <div className="w-24 h-1 bg-amber-600 mx-auto"></div>
+            </div>
+            <div className="grid md:grid-cols-2 gap-12">
+                {/* Contact Info */}
+                <div>
+                    <div className="bg-white rounded-2xl shadow-xl p-8 mb-8">
+                        <h3 className="text-2xl font-bold text-stone-900 mb-6">Información de Contacto</h3>
+                        <div className="space-y-6">
+                            <div className="flex items-start space-x-4">
+                                <div className="bg-amber-100 p-3 rounded-lg">
+                                    <MapPin className="w-6 h-6 text-amber-700" />
+                                </div>
+                                <div>
+                                    <p className="font-semibold text-stone-900">Dirección</p>
+                                    <p className="text-stone-700">C. Cooperativa, 1</p>
+                                    <p className="text-stone-700">30176 Pliego, Murcia</p>
+                                </div>
+                            </div>
+                            <div className="flex items-start space-x-4">
+                                <div className="bg-amber-100 p-3 rounded-lg">
+                                    <Phone className="w-6 h-6 text-amber-700" />
+                                </div>
+                                <div>
+                                    <p className="font-semibold text-stone-900">Teléfono</p>
+                                    <a href="tel:+34680681530"
+                                        className="text-amber-700 hover:text-amber-800 font-medium">
+                                        +34 680 68 15 30
+                                    </a>
+                                </div>
+                            </div>
+                            <div className="flex items-start space-x-4">
+                                <div className="bg-amber-100 p-3 rounded-lg">
+                                    <Clock className="w-6 h-6 text-amber-700" />
+                                </div>
+                                <div>
+                                    <p className="font-semibold text-stone-900">Horario</p>
+                                    <p className="text-stone-700">Lunes - Domingo</p>
+                                    <p className="text-stone-700">06:00 - 00:00</p>
+                                </div>
+                            </div>
+                            <div className="flex items-start space-x-4">
+                                <div className="bg-amber-100 p-3 rounded-lg">
+                                    <Mail className="w-6 h-6 text-amber-700" />
+                                </div>
+                                <div>
+                                    <p className="font-semibold text-stone-900">Web</p>
+                                    <a href="https://bar-obrero.shop"
+                                        className="text-amber-700 hover:text-amber-800 font-medium">
+                                        bar-obrero.shop
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div className="bg-amber-600 text-stone-50 rounded-2xl shadow-xl p-8">
+                        <h3 className="text-2xl font-bold mb-4">Servicios</h3>
+                        <ul className="space-y-3">
+                            <li className="flex items-center space-x-3">
+                                <div className="w-2 h-2 bg-stone-50 rounded-full"></div>
+                                <span>Comida en el restaurante</span>
+                            </li>
+                            <li className="flex items-center space-x-3">
+                                <div className="w-2 h-2 bg-stone-50 rounded-full"></div>
+                                <span>Para llevar</span>
+                            </li>
+                            <li className="flex items-center space-x-3">
+                                <div className="w-2 h-2 bg-stone-50 rounded-full"></div>
+                                <span>Eventos y celebraciones</span>
+                            </li>
+                            <li className="flex items-center space-x-3">
+                                <div className="w-2 h-2 bg-stone-50 rounded-full"></div>
+                                <span>Grupos grandes bienvenidos</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                {/* Map */}
+                <div>
+                    <div className="bg-white rounded-2xl shadow-xl p-4 h-full">
+                        <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3133.8!2d-1.4903!3d38.2242!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd647f7d8c8a8a8b%3A0x8a8a8a8a8a8a8a8a!2sC.%20Cooperativa%2C%201%2C%2030176%20Pliego%2C%20Murcia!5e0!3m2!1sen!2ses!4v1234567890"
+                            width="100%" height="100%" style={{ border: 0, minHeight: '400px' , borderRadius: '1rem' }}
+                            allowFullScreen loading="lazy" referrerPolicy="no-referrer-when-downgrade"
+                            title="Bar Obrero Location"></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {/* Footer */}
+    <footer className="bg-stone-900 text-stone-400 py-12">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="grid md:grid-cols-3 gap-8 mb-8">
+                <div>
+                    <h3 className="text-stone-50 font-bold text-xl mb-4">Bar Obrero</h3>
+                    <p className="text-sm leading-relaxed">
+                        Tradición culinaria en el corazón de Pliego, Murcia. Carnes a la parrilla, pescados frescos y
+                        platos tradicionales desde hace más de 25 años.
+                    </p>
+                </div>
+                <div>
+                    <h3 className="text-stone-50 font-bold text-xl mb-4">Horario</h3>
+                    <p className="text-sm">Todos los días</p>
+                    <p className="text-sm">06:00 - 00:00</p>
+                </div>
+                <div>
+                    <h3 className="text-stone-50 font-bold text-xl mb-4">Contacto</h3>
+                    <p className="text-sm">C. Cooperativa, 1</p>
+                    <p className="text-sm">30176 Pliego, Murcia</p>
+                    <p className="text-sm">+34 680 68 15 30</p>
+                </div>
+            </div>
+            <div className="border-t border-stone-800 pt-8 text-center text-sm">
+                <p>&copy; 2026 Bar Obrero. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+</div>
+);
+};
+
+export default BarObreroWebsite;
